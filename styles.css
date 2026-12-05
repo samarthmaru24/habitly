@@ -283,3 +283,74 @@ body {
   color: var(--color-teal-hover);
   text-decoration: underline;
 }
+
+/* Phone (360px and below 640px): single-column layout */
+@media (max-width: 639px) {
+  .container {
+    padding: 0 var(--space-2);
+  }
+
+  .site-header {
+    padding: var(--space-2) 0;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+
+  .main-content {
+    padding: var(--space-3) var(--space-2) var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .summary-grid,
+  .habits-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .stat-card,
+  .habit-card {
+    padding: var(--space-2);
+  }
+
+  .complete-btn {
+    min-height: 48px;
+  }
+}
+
+/* Tablet (768px range): 3-column summary row + 2-column habit cards */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .summary-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+  }
+
+  .habits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+/* Laptop (1280px+): spacious 3-column grid */
+@media (min-width: 1024px) {
+  .habits-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card,
+  .habit-card,
+  .complete-btn {
+    transition: none;
+  }
+
+  .stat-card:hover,
+  .habit-card:hover,
+  .complete-btn:hover {
+    transform: none;
+  }
+}
