@@ -301,7 +301,7 @@ body {
   border-radius: 4px;
 }
 
-/* Phone (360px and below 640px): single-column layout */
+/* Phone (below 640px, e.g. 360px): single-column layout */
 @media (max-width: 639px) {
   .container {
     padding: 0 var(--space-2);
@@ -336,9 +336,13 @@ body {
   .complete-btn {
     min-height: 48px;
   }
+
+  .site-footer {
+    font-size: 0.75rem;
+  }
 }
 
-/* Tablet (768px range): 3-column summary row + 2-column habit cards */
+/* Tablet (640px to 1023px, e.g. 768px): 3-column summary row + 2-column habit cards */
 @media (min-width: 640px) and (max-width: 1023px) {
   .summary-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -351,7 +355,7 @@ body {
   }
 }
 
-/* Laptop (1280px+): spacious 3-column grid */
+/* Laptop (1024px and wider, e.g. 1280px): 3-column habit cards */
 @media (min-width: 1024px) {
   .habits-grid {
     grid-template-columns: repeat(3, 1fr);
